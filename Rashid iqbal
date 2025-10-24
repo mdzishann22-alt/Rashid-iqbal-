@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>स्टाइलिश नेम जनरेटर</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1em;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 2px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        #userName {
+            width: 280px;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #userName:focus {
+            border-color: #667eea;
+        }
+        
+        #generateBtn {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        #generateBtn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .feature-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 15px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .preview-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px dashed #ddd;
+            margin-bottom: 20px;
+        }
+        
+        #previewText {
+            font-size: 22px;
+            margin: 15px 0;
+            min-height: 50px;
+            color: #333;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            font-weight: bold;
+            word-break: break-word;
+        }
+        
+        .invisible-preview {
+            background: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+            color: #2e7d32 !important;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            padding: 12px 20px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        #copyBtn {
+            background: #28a745;
+        }
+        
+        #copyBtn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .styles-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+        }
+        
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 10px;
+        }
+        
+        .style-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 14px;
+            word-break: break-word;
+            position: relative;
+        }
+        
+        .style-item:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .copy-icon {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .style-item:hover .copy-icon {
+            opacity: 1;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .stats {
+            text-align: center;
+            color: #666;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .feature-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .invisible-item {
+            background: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+        }
+        
+        .ff-invisible-item {
+            background: #fff3cd !important;
+            border-color: #ffc107 !important;
+        }
+        
+        .custom-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .custom-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        #customStyle {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        #saveCustomBtn {
+            padding: 10px 15px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .advanced-item {
+            background: #fff3cd !important;
+            border-color: #ffc107 !important;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .design-item {
+            background: #f0f8ff !important;
+            border-color: #1e90ff !important;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        
+        .custom-design-section {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid #4caf50;
+        }
+        
+        .design-inputs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        
+        #designTemplate {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            min-width: 200px;
+        }
+        
+        #generateDesignBtn {
+            padding: 10px 15px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .design-examples {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .design-example {
+            padding: 8px 12px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .ff-info-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .ff-info-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .ff-info-box p {
+            color: #856404;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-tabs {
+                gap: 5px;
+            }
+            
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notification" id="notification">कॉपी हो गया! ✅</div>
+
+    <div class="container">
+        <h1>🎮 स्टाइलिश नेम जनरेटर</h1>
+        <p class="subtitle">600+ स्टाइल्स - अपना नाम डालें या रीडीमेड स्टाइल्स कॉपी करें</p>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="userName" placeholder="अपना नाम डालें (जैसे: Rahul, Priya, etc.)" value="">
+                <button id="generateBtn">जनरेट करें</button>
+            </div>
+            <p style="color: #666; margin-top: 8px; font-size: 13px;">
+                नाम डालकर "जनरेट करें" बटन दबाएं (सिर्फ पहले टैब के लिए)
+            </p>
+        </div>
+        
+        <div class="feature-tabs">
+            <button class="tab-btn active" data-tab="custom">अपना नाम वाले स्टाइल्स</button>
+            <button class="tab-btn" data-tab="ready">रीडीमेड स्टाइल्स</button>
+            <button class="tab-btn" data-tab="featured">फीचर्ड स्टाइल्स</button>
+            <button class="tab-btn" data-tab="advanced">एडवांस्ड स्टाइल्स</button>
+            <button class="tab-btn" data-tab="design">कस्टम डिजाइन</button>
+            <button class="tab-btn" data-tab="newstyles">नए स्टाइल्स</button>
+            <button class="tab-btn" data-tab="invisible">इनविजिबल नेम</button>
+            <button class="tab-btn" data-tab="ffinvisible">फ्री फायर इनविजिबल</button>
+            <!-- नए फीचर्स के टैब -->
+            <button class="tab-btn" data-tab="rexstyles">𝕽𝖊𝖝 स्टाइल्स</button>
+            <button class="tab-btn" data-tab="xstyles">𝑿 स्टाइल्स</button>
+        </div>
+        
+        <div class="preview-section">
+            <h3>👑 आपका स्टाइलिश नेम:</h3>
+            <div id="previewText">यहाँ आपका स्टाइलिश नेम दिखेगा</div>
+            <div class="action-buttons">
+                <button id="copyBtn" class="action-btn">📋 कॉपी करें</button>
+            </div>
+        </div>
+        
+        <div class="styles-container">
+            <div id="featureInfo" class="feature-info">
+                <strong>💡 अपना नाम वाले स्टाइल्स:</strong> ऊपर नाम डालकर जनरेट करें। आपका नाम सभी स्टाइल्स में ऑटो अप्लाई होगा।
+            </div>
+            <div class="styles-grid" id="stylesGrid">
+                <div class="loading">👉 नाम डालकर "जनरेट करें" बटन दबाएं</div>
+            </div>
+        </div>
+
+        <div class="custom-design-section">
+            <h4>🎨 कस्टम डिजाइन बनाएं</h4>
+            <div class="design-inputs">
+                <input type="text" id="designTemplate" placeholder="टेम्पलेट चुनें (जैसे: OP᭄★{name} ꧂◤)">
+                <button id="generateDesignBtn">डिजाइन जनरेट करें</button>
+            </div>
+            <div class="design-examples">
+                <button class="design-example" data-template="OP᭄★{name} ꧂◤">OP डिजाइन</button>
+                <button class="design-example" data-template="◥꧁ᴹ500 {name}꧂◤">M500 डिजाइन</button>
+                <button class="design-example" data-template="༺ 𒆜̶{name}❾❾✓">DESERT KING</button>
+                <button class="design-example" data-template="『P A G A L 』{name}꧂ᴍʀܔ">PAGAL डिजाइन</button>
+                <button class="design-example" data-template="▄︻̷̿┻̿═━һ{name}">GUN डिजाइन</button>
+            </div>
+            <p style="color: #666; font-size: 12px; margin-top: 5px;">
+                टेम्पलेट चुनें या अपना टेम्पलेट टाइप करें, फिर डिजाइन जनरेट करें
+            </p>
+        </div>
+
+        <div class="custom-section">
+            <h4>🛠️ अपनी खुद की स्टाइल बनाएं</h4>
+            <div class="custom-inputs">
+                <input type="text" id="customStyle" placeholder="अपनी स्टाइल टाइप करें (जैसे: ★YourName☆)">
+                <button id="saveCustomBtn">सेव करें</button>
+            </div>
+            <p style="color: #666; font-size: 12px; margin-top: 5px;">
+                अपनी स्टाइल टाइप करें और सेव करें, फिर ऊपर स्टाइल्स में दिखेगी
+            </p>
+        </div>
+        
+        <div class="stats" id="statsInfo"></div>
+    </div>
+
+    <script>
+        // 100+ बेसिक स्टाइल्स (यूजर का नाम ऑटो अप्लाई होगा)
+        const customStyles = [
+            "【{name}】", "〖{name}〗", "『{name}』", "《{name}》", "「{name}」",
+            "★{name}★", "☆{name}☆", "☯{name}☯", "♛{name}♛", "♕{name}♕",
+            "⚡{name}⚡", "🔥{name}🔥", "~♥~{name}~♥~", "꧁༺{name}༻꧂", "꧁༒{name}༒꧂",
+            "Sᴋ᭄{name}ᴮᴼˢˢ", "ᴹᴿ°᭄{name}࿐", "×͜× {name}", "░{name}░", "✿ • {name} ✿ᴳᴵᴿᴸ࿐",
+            "𝕯𝖆𝖗𝖐 𝕬𝖓𝖌𝖊𝖑 {name}", "𝓑𝓻𝓸𝓴𝓮𝓷 𝓗𝓮𝓪𝓻𝓽 {name}", "𝒔𝒕𝒚𝒍𝒊𝒔𝒉 {name}",
+            "━━╬٨ـﮩﮩ❤{name}❤٨ـﮩﮩـ╬━", "▶ ●──{name}──●", "♔〘{name}〙♔",
+            "『{name}』ᴷᴺᴵᴳᴴᵀ༒࿐", "Ꭵ°᭄{name}᭄♥", "꧁☠{name}☠꧂", "꧁☯{name}☯꧂",
+            "◥꧁{name}꧂◤", "༒͢🖤{name}🖤༒", "『{name}』 ƬƦΘレ乇メ",
+            "♛{name}♛", "⚡{name}⚡", "🔥{name}🔥", "🌙{name}🌙", "⭐{name}⭐",
+            "🐉{name}🐉", "💀{name}💀", "👑{name}👑", "⚔️{name}⚔️", "🛡️{name}🛡️",
+            "🎮{name}🎮", "🏆{name}🏆", "💎{name}💎", "🎯{name}🎯", "🚀{name}🚀",
+            "🌈{name}🌈", "🇮🇳{name}🇮🇳", "🪷{name}🪷", "🌸{name}🌸", "🕉️{name}🕉️"
+        ];
+
+        // 100+ रीडीमेड स्टाइल्स (आपके दिए गए)
+        const readyStyles = [
+            "꧁༒ᶜᴿᴬᶻᵞßoY™༒꧂",
+            "𝐌𝐑 ᭄𝐀𝐋𝐎𝐍𝐄߷",
+            "༄S𝒊𝒍𝒆𝒏𝒕✰𝒌𝒊𝒍𝒍𝒆𝒓࿐",
+            "꧁༒ᶜʳᵃᶻʸBoy༒꧂",
+            "『ᏫᎮ』☯乂ᗪ℮vιƖ•࿐ᴰᴬᴰ",
+            "𝐌𝐑 ᭄ｃｒｉｍｉｎａｌ",
+            "✿ᎬꪜᎥᏝꦿ☯ᴮᴼᵞ᭄࿐✿",
+            "×͜× 𝙱𝙾𝚈 亗",
+            "ᵝᵃᵈ᭄Boy✿࿐ⷣ",
+            "☠𝐅ɪɴᴀʟ么𝐒ᴛʀɪᴋᴇ✰᭄",
+            "𖣘ᴰᵃʳᴋ᭄ꮯꮎᏼꭱꭺ🐲࿐",
+            "『sʜʀᴋ』•ᴮᴬᴰʙᴏʏツ",
+            "꧁༺₦Ї₦ℑ₳༻꧂",
+            "★彡[ᴅᴇᴀᴅ ᴋɪʟʟᴇʀ]彡★",
+            "༄ᶦᶰᵈ᭄✿Gᴀᴍᴇʀ࿐",
+            "×͜×ㅤ𝙰𝙻𝙾𝙽𝙴ㅤ𝙱𝙾𝚈",
+            "𝓑𝓻𝓸𝓴𝓮𝓷 𝓗𝓮𝓪𝓻𝓽♡",
+            "Sᴋ᭄Sᴀʙɪʀᴮᴼˢˢ",
+            "꧁▪ ＲคᎥນтαʀ ࿐",
+            "░B░O░S░S░",
+            "✿ • Q U E E N✿ᴳᴵᴿᴸ࿐",
+            "꧁༺ ₦Ї₦ℑ₳ ƤℜɆĐ₳₮Øℜ ༻꧂",
+            "Sᴋ᭄Sᴀʙɪʀᴮᴼˢˢ",
+            "🅑🅛🅐🅒🅚🅟🅐🅝🅣🅗🅔🅡",
+            "꧁ঔৣ☬✞𝓓𝖔𝖓✞☬ঔৣ꧂",
+            "꧁☬⋆ТᎻᎬ༒ᏦᎥᏅᏳ⋆☬꧂",
+            "꧁༒Ǥ₳₦ǤֆƬᏋЯ༒꧂",
+            "꧁⁣༒𓆩₦ł₦ℑ₳𓆪༒꧂",
+            "𝕯𝖆𝖗𝖐 𝕬𝖓𝖌𝖊𝖑",
+            "🇦 🇱 🇴 🇳 🇪  🇧 🇴 🇾",
+            "𝕯𝖆𝖗𝖐 𝕬𝖓𝖌𝖊𝖑",
+            "꧁H҉A҉C҉K҉E҉R҉꧂",
+            "𖣘ᴰᵃʳᴋ᭄ꮯꮎᏼꭱꭺ🐲࿐",
+            "♔〘Ł€Ꮆ€ŇＤ〙♔",
+            "『sᴛʀᴋ』ᴷᴺᴵᴳᴴᵀ༒࿐",
+            "Ꭵ°᭄ᶫᵒᵛᵉᵧₒᵤ࿐♥",
+            "꧁☠︎₭iℒℒℰℜ☠︎꧂",
+            "꧁☯ℙ么ℕⅅ么☯꧂﻿",
+            "『ƬƘ』 ƬƦΘレ乇メ",
+            "꧁࿇ÐɑʀҟƑîʀɛ࿇꧂",
+            "⁹⁹⁹⁺",
+          "🍭ⓢⓦⓔⓔⓣ ⓖⓘⓡⓛ✨",
+            "๖ۣۜZΞUS༻⚡️🔱対象⚔",
+            "𝒔էⲩ𝗅ᵢ𝒔ℏฅ^•ﻌ•^ฅ",
+            "🍡🍏☆𝐬ţý₰𝚒𝘴𝙝☆💚🎀",
+            "StylishModernist",
+            "━━╬٨ـﮩﮩ❤٨ـﮩﮩـ╬━❤️❥❥═══Kɪᴛᴛᴜ ══꧁𓊈𒆜𝓟𝓻𝓸𒆜𓊉꧂",
+            "×͜× ᴄ͢͢͢ʀɪᴍɪɴᴀʟ★࿐",
+            "▶ ●────────亗",
+            "꧁༒☬ℜ؏αᏞᏦιηGs☬༒꧂",
+            "ᴹᴿ°᭄ᴄ͢͢͢ʀɪᴍɪɴᴀʟ࿐09",
+            "༒͢🖤⃝🇸ꪑꪖ𝕣𝕥ꪗ🖤⃝🇧ꪮꪗ ➋★࿐",
+            "◥꧁དℭ℟Åℤ¥༒₭ÏḼḻ℥℟ཌ꧂◤",
+            "『ᴛᴋ᭄』戀•madʙᴏʏ✞ツ",
+            "ᴹᴿ°❤ـﮩﮩـAⅬᴏɴᴇʟʏ♡Ᏼᴏʏ",
+            "✮͢🐯≛⃝cuteBoy✮͢🐯≛",
+            "［●＿●］𝐌𝐑 ᭄𝐀𝐋𝐎𝐍𝐄߷",
+            "亗ᏦᎥᏞᏞᎬᏒᎬ★ᏴᎾYツ",
+            "亗ROYAL么CHANDAN彡",
+            "🦋⃟ـﮩـzαήeﮩ٨ـ🦋⃟‌⃟➻❥",
+            "Ⓥ ＣＲＩＭＩＮＡＬＦＦ",
+            "℅&༒ᶜᴿᴬᶻᵞßoY™༒&℅",
+            "『ᴀʀɢ.』☣ＨＡＣＫＥＲＳ☣",
+            "亗ᏢᴀɢᴀᏞ☞☠ᏴᎾY࿐",
+            "꧁✪☠︎︎𝙱𝙸𝙽𝙳𝙰𝚂☻︎𝙱𝙾𝚈☠︎︎꧂",
+            "『ᴄʀᴀᴢʏ』•ᴮᴬᴰBOYᴢツ",
+            "ⱧɆ₳Ɽ₮❣️฿ⱤɆ₳₭ɆⱤⱤⱤ🖤💔",
+            "『N K 』ᴮᵃᵈ᭄•ʙᴏʏ",
+            "༄ᶦᶰᵈ᭄𝖋𝖆𝖐boy࿐",
+            "╰ＨＳ╯ｃｒｉｍｉｎａｌ",
+            "Ƹ̵̡Ӝ̵̨̄Ʒ(Attitude♥ King 👑👑 )",
+            "༆ᴸᴼᴿᴰVÉЍ۝M༆࿐",
+            "@~ѕιℓєит иαтυяє~~",
+            "❤҉⃢ RŐŶཌ♥⃝🕊(◍•ᴗ•◍)",
+            "?⃞🖤🇧ℓα¢к н⃢єαятє∂",
+            "☬♡_Ⓢℹ️ⓁⒺⓃⓉ_🅴ⓎⒺ_♡☬",
+            "__अपराधी ‼️",
+            "ᴬʳʳᵒʷ᭄ᴋɪʟʟᴇʀ",
+            "Sølø kîñg 143",
+            "👑⃝🕊️⃝❂͜͡Attítudє boy⍣⃟❂͜͡࿐",
+            "ᴀ ᴛ ᴛ ɪ ᴛ ᴜ ᴅ ᴇ᭄ ʙ ᴏ ʏㅤ×͜×",
+            "❤️Sɪͥɴͣɢͫʟᴇ‿ʙᴏʏ ×͜× 🖤💫",
+            "☠𝚔𝚒𝚗𝚐༒︎𝚘𝚏༒︎𝚍𝚎𝚊𝚝𝚑☠︎︎",
+            "🇭   🇺   .🇳 .🇹  .🇪   🇷",
+            "★⁂⁙ᴿǿℽ𝒂₰Ǻէէⅈʈυ𝗗ℯ⁙⁂★",
+            "😎🖤🆁🅾🆈🅰🅻 🅰🆃🆃🅸🆃🆄🅳",
+            "ᴀ ᴛ ᴛ ɪ ᴛ ᴜ ᴅ ᴇ᭄ ʙ ᴏ ʏㅤ×͜×",
+            "🗡️⃟🖤⃝🎼🅢𝐦𝐚𝐫𝐭💙⃝⋆🕊️🅑𝐨𝐲 🎼⃟៚",
+            "꧁༒•𝘉𝘭𝘢𝘤𝘬𝘓𝘰𝘷𝘦𝘳•༒꧂",
+            "༄༂🚩कट्टर--हिंदू--🔱༂࿐",
+            "ミ★𝙍𝙖𝙞ㅤ𝙎𝙩𝙖𝙧ㅤ모★彡",
+            "亗•𝙍𝙊𝙔𝘼𝙇𝙂𝘼𝙐𝙏𝘼𝙈✿᭄",
+            "亗LEGEᑎᗪϟ",
+            "ᰔᩚⓇⓄⓎⓁ...ⒶⓉⓉⒾⓉⓊⒹⒺ...😎✿",
+            "➳ᴹᴿ°᭄░R░A░H░U░L༒࿐",
+            "𝐄𝐍𝐄𝐌𝐘꫟",
+            "Ꭼɴᴇᴍʏ◇Ɗɪᴠᴀ",
+            "𒆜 𝔼ℕ𝔼𝕄𝕐 𒆜",
+            "໑₊ ˚✧И𝐚𝚛𝘶ᵗó꒷꒦‧₊˚",
+            "ᵘᶻᵘᵐᵃᵏⁱメɴᴀʀᴜᴛᴏ✿",
+            "𝖀𝖈𝖍𝖎𝖍𝖆 𝖎𝖙𝖆𝖈𝖍𝖎",
+            "『ᴿᵉˢᵖᵉᶜᵗ』☯𐌽ᴀʀᴜᴛᴏ☠",
+            "๖ۣۜ𖣘OʙɪTo➬UCHI∞",
+            "𝖀𝖈𝖍𝖎𝖍𝖆 𝕺𝖇𝖎𝖙𝖔",
+            "𝕄𝔸𝔻𝔸ℝ𝔸",
+            "꧁⁣༒Madara Uchiha༒꧂",
+            "乂 H I N A T A☂",
+            "Naͥruͣtͫo",
+            "ᶤᶰᵈ᭄Ｎａｒｕｔｏメ‖₂₄ᵏ‖",
+            "IᵐメBᴏʀᴜᴛᴏ✿",
+            "‌🇳‌🇦‌🇷‌🇺‌🇹‌🇴",
+            "ＨＹＵＧＡ",
+            "Ա¢ℌĭℏắ",
+            "ᎪKᎪᎢᏚᏌKᏆ",
+            "×͜×• LEAGNT ᶠᶠ•✓✓",
+            "▄︻┻═┳һMilianonline11",
+            "Ak ▄︻┻═┳һ47*"
+        ];
+
+        // फीचर्ड स्टाइल्स (आपके दिए गए)
+        const featuredStyles = [
+            "OP᭄★𝕽𝖆𝖘𝖍𝖎𝖉 ꧂◤",
+            "◥꧁ᴹ500 ᴶᴼᴰ꧂◤",
+            "༺ 𒆜̶D̶E̶S̶E̶R̶T̶ ̶K̶I̶N̶G❾❾✓",
+            "『P A G A L 』𝘿𝙀𝙎𝙀𝙍𝙏꧂ᴍʀܔ",
+            "ᴍʀܔ𝓤𝓶𝓹 𝓚𝓘𝓝𝓖『𝐍°𝟏』",
+            "◥꧁🅼🅿40 🅺🅸🅽🅶꧂◤",
+            "▄︻̷̿┻̿═━һꪑρ40",
+            "▄︻̷̿┻̿═━һᴰᴱˢᴱᴿᵀ",
+            "▄︻̷̿┻̿═━һ𝖀𝕸𝕻",
+            "▄︻̷̿┻̿═━һ🅼500༒",
+            "▄︻̷̿┻̿═━һ᥊ꪑ8亗",
+            "▄︻̷̿┻̿═━һᴹ88187༒",
+            "▄︻̷̿┻̿═━һ『M』10",
+            "▄︻̷̿┻̿═━һ🅰🅲80༒FF•",
+            "▄︻̷̿┻̿═━һ",
+            "▄︻̷̿┻̿═━һℳ590𒆜 ༻",
+            "▄︻̷̿┻̿═━һ🅰🆆🅼亗",
+            "◥꧁ρꪖᧁꪖꪶ ꪑ10꧂◤",
+            "༺ 𒆜🅿🅰🅶🅰🅻 🅼88187亗",
+            "Ak ▄︻┻═┳һ47*",
+            "▄︻̷̿┻̿═━һ White Fury",
+            "▄︻̷̿┻̿═━һvedant꧂",
+            "〖SVD〗ᎷᎥᎶᏌᎬᏞ¹⁸",
+            "🦋𓆩𝐈AS𓆪⌐
